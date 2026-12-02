@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="menubar">
+    <div class="wrap">
+      <div>
+        <a href="mailto:aogruwell@gmail.com">Email</a>
+        <a href="https://www.instagram.com/aidagru/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="menubar-right">
+        <span class="hearts">&hearts;&hearts;&hearts;&hearts;&hearts;</span>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">Aidann Gruwell</a>
@@ -22,25 +35,34 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <h1>Contact</h1>
-      <p class="lede">The fastest way to reach me is email. My resume is linked below.</p>
-    </section>
-
-    <section>
-      <div class="contact-box">
-        <p><strong>Email:</strong> <a href="mailto:aogruwell@gmail.com">aogruwell@gmail.com</a></p>
-        <p><strong>Resume:</strong> <a href="assets/resume.pdf">Download resume (PDF)</a> &mdash; add your resume file as <code>assets/resume.pdf</code> and this link will work.</p>
-        <p>
-          <a class="btn" href="mailto:aogruwell@gmail.com">Email me</a>
-          <a class="btn btn-ghost" href="assets/resume.pdf">Resume (PDF)</a>
-        </p>
+    <div class="window">
+      <div class="window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-title">Contact</span></div>
+      <div class="window-body">
+        <section class="hero">
+          <h1>Contact</h1>
+          <p class="lede">The fastest way to reach me is email. My resume is linked below.</p>
+        </section>
+        <section>
+          <div class="contact-box">
+            <p><strong>Email:</strong> <a href="mailto:aogruwell@gmail.com">aogruwell@gmail.com</a></p>
+            <p><strong>Resume:</strong> <a href="assets/resume.pdf">Download resume (PDF)</a> &mdash; add your resume file as <code>assets/resume.pdf</code> and this link will work.</p>
+            <p>
+              <a class="btn" href="mailto:aogruwell@gmail.com">Email me</a>
+              <a class="btn btn-ghost" href="assets/resume.pdf">Resume (PDF)</a>
+            </p>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">&copy; 2026 Aidann Gruwell &middot; <a href="contact.html">Get in touch</a></div>
+    <div class="wrap">
+      <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+      <div>&copy; Aidann Gruwell 2026</div>
+      <div>Last updated December 2026 &middot; <a href="contact.html">Get in touch</a></div>
+    </div>
   </footer>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

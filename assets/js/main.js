@@ -58,3 +58,21 @@
   });
   applyFilters();
 })();
+
+// Live clock for the menu bar (early internet desktop vibe).
+(function () {
+  var clock = document.getElementById('clock');
+  if (!clock) return;
+  function tick() {
+    var now = new Date();
+    var h = now.getHours();
+    var ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12;
+    if (h === 0) h = 12;
+    var m = String(now.getMinutes()).padStart(2, '0');
+    var s = String(now.getSeconds()).padStart(2, '0');
+    clock.textContent = h + ':' + m + ':' + s + ' ' + ampm;
+  }
+  tick();
+  setInterval(tick, 1000);
+})();

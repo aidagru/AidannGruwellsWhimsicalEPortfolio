@@ -8,6 +8,19 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <div class="menubar">
+    <div class="wrap">
+      <div>
+        <a href="mailto:aogruwell@gmail.com">Email</a>
+        <a href="https://www.instagram.com/aidagru/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="menubar-right">
+        <span class="hearts">&hearts;&hearts;&hearts;&hearts;&hearts;</span>
+        <span id="clock"></span>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">Aidann Gruwell</a>
@@ -22,11 +35,19 @@
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <h1>Work</h1>
-      <p class="lede">Twenty samples across web design, digital marketing, and writing. Filter by category, then replace each placeholder with a real piece.</p>
-    </section>
+    <div class="window">
+      <div class="window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-title">Work</span></div>
+      <div class="window-body">
+        <section class="hero">
+          <h1>Work</h1>
+          <p class="lede">Twenty samples across web design, digital marketing, and writing. Filter by category, then click a piece to go to it.</p>
+        </section>
+      </div>
+    </div>
 
+    <div class="window">
+      <div class="window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="window-title">Selected Work</span></div>
+      <div class="window-body">
     <section>
       <div class="filters" role="group" aria-label="Filter work by category">
         <button type="button" class="filter-btn active" data-filter="all">All (20)</button>
@@ -68,10 +89,16 @@
         <article class="card work-card" data-category="writing" data-sub="case-studies"><span class="pill">Writing</span><h3><a href="#" class="card-link" data-needs-link="true">Stateside — PinkPantheress ft. Zara Larsson Case Study</a></h3><p class="num">20</p><p>Case study on Stateside.</p><p class="tools">JET Management</p></article>
       </div>
     </section>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">&copy; 2026 Aidann Gruwell &middot; <a href="contact.html">Get in touch</a></div>
+    <div class="wrap">
+      <div class="stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+      <div>&copy; Aidann Gruwell 2026</div>
+      <div>Last updated December 2026 &middot; <a href="contact.html">Get in touch</a></div>
+    </div>
   </footer>
   <script src="assets/js/main.js"></script>
 </body>
