@@ -1,23 +1,22 @@
-// Work page filters: main category + per-category sub-filters.
-// A sub-filter row carries data-for-category; it shows only when its
-// category is active. Sub buttons carry data-subfilter; cards carry data-sub.
+// Work page: Miniclip-style portal filtering.
+// Sidebar category buttons carry data-filter; sub items also carry
+// data-subfilter. Cards carry data-category / data-sub. The header
+// search (#siteSearch) filters by text and reads ?q= on load.
 (function () {
-  var buttons = document.querySelectorAll('.filter-btn[data-filter]');
-  var subRows = document.querySelectorAll('.sub-filters');
-  var subButtons = document.querySelectorAll('.sub-filter-btn');
+  var catButtons = document.querySelectorAll('.portal-list button[data-filter]');
   var cards = document.querySelectorAll('.work-card');
   var countEl = document.getElementById('workCount');
-  if (!buttons.length || !cards.length) return;
+  var noResults = document.getElementById('noResults');
+  var searchInput = document.getElementById('siteSearch');
+  var searchForm = document.querySelector('.header-search');
+  if (!cards.length) return;
 
   var currentCategory = 'all';
   var currentSub = 'all';
+  var query = '';
 
-  function activeSubRow() {
-    var found = null;
-    subRows.forEach(function (row) {
-      if (row.getAttribute('data-for-category') === currentCategory) found = row;
-    });
-    return found;
+  function cardText(card) {
+    return (card.textContent || '').toLowerCase();
   }
 
   function applyFilters() {
@@ -28,34 +27,51 @@
       var show = true;
       if (currentCategory !== 'all' && cat !== currentCategory) show = false;
       if (show && currentSub !== 'all' && sub !== currentSub) show = false;
+      if (show && query && cardText(card).indexOf(query) === -1) show = false;
       card.classList.toggle('hidden', !show);
       if (show) shown += 1;
     });
-    buttons.forEach(function (btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-filter') === currentCategory);
-    });
-    var row = activeSubRow();
-    subRows.forEach(function (r) { r.hidden = r !== row; });
-    subButtons.forEach(function (btn) {
-      var inActiveRow = row && row.contains(btn);
-      btn.classList.toggle('active', inActiveRow && btn.getAttribute('data-subfilter') === currentSub);
+    catButtons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-filter') === currentCategory &&
+        (btn.getAttribute('data-subfilter') || 'all') === currentSub;
+      var li = btn.closest('li');
+      if (li) li.classList.toggle('active', isActive);
     });
     if (countEl) countEl.textContent = shown + (shown === 1 ? ' piece' : ' pieces');
+    if (noResults) noResults.hidden = shown !== 0;
   }
 
-  buttons.forEach(function (btn) {
+  catButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       currentCategory = btn.getAttribute('data-filter');
-      currentSub = 'all';
+      currentSub = btn.getAttribute('data-subfilter') || 'all';
+      query = '';
+      if (searchInput) searchInput.value = '';
       applyFilters();
     });
   });
-  subButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      currentSub = btn.getAttribute('data-subfilter');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      query = searchInput.value.trim().toLowerCase();
       applyFilters();
     });
-  });
+  }
+  if (searchForm) {
+    // On the Work page, filter live instead of navigating away.
+    searchForm.addEventListener('submit', function (e) { e.preventDefault(); });
+  }
+
+  // Pick up a ?q= from the header search on another page.
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var q = params.get('q');
+    if (q) {
+      query = q.trim().toLowerCase();
+      if (searchInput) searchInput.value = q;
+    }
+  } catch (e) { /* ignore */ }
+
   applyFilters();
 })();
 

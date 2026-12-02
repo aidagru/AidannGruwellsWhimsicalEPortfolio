@@ -11,13 +11,16 @@
   --ink: #1a1a1a;
   --muted: #555555;
   --line: #d8d8d8;
-  --accent: #ff2e88;
-  --accent-soft: #ffe4ef;
-  --accent-ink: #c2185b;
-  --link: #0000ee;
+  --accent: #ff6600;
+  --accent-soft: #fff0e0;
+  --accent-ink: #cc5200;
+  --blue: #0066cc;
+  --blue-dark: #0052a3;
+  --blue-soft: #e8f0fe;
+  --link: #0066cc;
   --link-visited: #551a8b;
   --radius: 14px;
-  --max: 960px;
+  --max: 1080px;
   --font-display: "VT323", "Courier New", monospace;
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -66,14 +69,13 @@ a:hover { color: var(--accent-ink); }
 .menubar .hearts { letter-spacing: 0.08em; }
 .menubar #clock { font-variant-numeric: tabular-nums; }
 
-/* ---- Site nav ---- */
+/* ---- Site nav: Miniclip-blue header with search ---- */
 .site-header {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom: 2px solid #1a1a1a;
+  background: var(--blue);
+  border-bottom: 3px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 10;
-  backdrop-filter: blur(4px);
 }
 .site-header .wrap {
   display: flex;
@@ -106,6 +108,41 @@ a:hover { color: var(--accent-ink); }
 }
 .nav a:hover { background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
 .nav a.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; border-color: var(--accent); }
+
+
+/* ---- Header search (Miniclip "Find Games") ---- */
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 0 1 280px;
+  min-width: 180px;
+}
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  border: 2px solid #1a1a1a;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  padding: 7px 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--ink);
+}
+.header-search input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.header-search button {
+  border: 2px solid #1a1a1a;
+  border-radius: 0 8px 8px 0;
+  padding: 7px 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+.header-search button:hover { background: #e65c00; }
 
 /* ---- Marquee ---- */
 .marquee {
@@ -213,6 +250,129 @@ section { padding: 4px 0; }
 .work-card.hidden { display: none; }
 .sub-filters { margin-top: -8px; }
 .sub-filters .filter-btn { font-size: 0.88rem; padding: 5px 12px; }
+
+
+/* ---- Miniclip portal: Work page (sidebar | grid | sidebar) ---- */
+.portal {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 230px;
+  gap: 16px;
+  align-items: start;
+}
+.portal-box {
+  background: var(--window);
+  border: 2px solid #1a1a1a;
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.portal-box h3 {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: var(--blue);
+  color: #fff;
+  border-bottom: 2px solid #1a1a1a;
+}
+.portal-box h3.orange { background: var(--accent); }
+.portal-list { list-style: none; margin: 0; padding: 6px 0; }
+.portal-list li a, .portal-list li button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  border-left: 4px solid transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+}
+.portal-list li a:hover, .portal-list li button:hover { background: var(--blue-soft); color: var(--blue-dark); text-decoration: none; }
+.portal-list li.active a, .portal-list li.active button {
+  background: var(--blue-soft);
+  border-left-color: var(--accent);
+  font-weight: 700;
+  color: var(--blue-dark);
+}
+.portal-list .count {
+  background: #efefef;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.portal-list .sub { padding-left: 26px; font-size: 0.88rem; color: var(--muted); }
+.portal-list .sub:hover { color: var(--blue-dark); }
+/* Most Popular list */
+.top-list { list-style: none; margin: 0; padding: 6px 0; counter-reset: top; }
+.top-list li { display: flex; gap: 10px; padding: 9px 12px; align-items: flex-start; border-bottom: 1px solid #efefef; }
+.top-list li:last-child { border-bottom: none; }
+.top-list .rank {
+  flex-shrink: 0;
+  width: 24px; height: 24px;
+  background: var(--accent);
+  color: #fff;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.top-list a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; line-height: 1.3; }
+.top-list a:hover { color: var(--blue-dark); text-decoration: underline; }
+.top-list .top-meta { color: var(--muted); font-size: 0.82rem; }
+/* Game-tile work cards: thumbnail on top, title + Play button */
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.work-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.work-card .thumb {
+  height: 96px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1;
+  color: #fff;
+  border-bottom: 2px solid #1a1a1a;
+  background: var(--blue);
+}
+.work-card[data-category="digital-marketing"] .thumb { background: var(--accent); }
+.work-card[data-category="writing"] .thumb { background: #7b2fbe; }
+.work-card .card-body { padding: 12px 12px 14px; display: flex; flex-direction: column; flex: 1; }
+.work-card .card-body h3 { font-size: 1rem; }
+.work-card .card-body p { font-size: 0.88rem; }
+.work-card .tools { font-size: 0.8rem; }
+.play-btn {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.play-btn a {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 999px;
+  padding: 5px 14px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+.play-btn a:hover { background: #e65c00; color: #fff; text-decoration: none; }
+.no-results { color: var(--muted); padding: 18px 4px; }
+@media (max-width: 900px) {
+  .portal { grid-template-columns: 1fr; }
+  .portal-box { order: 2; }
+  .portal-main { order: 1; }
+}
 
 /* ---- Experience ---- */
 .job {
